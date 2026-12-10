@@ -27,7 +27,7 @@
   --radius-xl: 22px;
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
-  --font-sans: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Lenos', 'Alexandria', 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
 }
 
 *,
@@ -426,29 +426,45 @@ textarea {
   padding: 14px;
 }
 
-/* Hero Banner (Matching Reference Image Aisle Atmosphere) */
+/* Hero Banner */
 .hero-section {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 40%, rgba(17, 107, 58, 0.25) 0%, rgba(6, 20, 12, 0.92) 72%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.03) 0px,
-      rgba(255, 255, 255, 0.03) 34px,
-      rgba(0, 0, 0, 0.22) 34px,
-      rgba(0, 0, 0, 0.22) 48px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      #10281b 0px,
-      #10281b 52px,
-      #06140c 52px,
-      #06140c 60px
-    );
+  background-color: #06140c;
   color: #ffffff;
-  padding-block: 52px 58px;
+  padding-block: 64px 70px;
   text-align: center;
+}
+
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  pointer-events: none;
+  animation: heroBgZoom 1.1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes heroBgZoom {
+  from {
+    opacity: 0.4;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(6, 20, 12, 0.56) 0%, rgba(6, 20, 12, 0.72) 100%);
+  pointer-events: none;
 }
 
 .hero-inner {
@@ -666,8 +682,8 @@ textarea {
 }
 
 .category-visual-img {
-  width: 88px;
-  height: 88px;
+  width: clamp(120px, 16vw, 158px);
+  height: clamp(120px, 16vw, 158px);
   object-fit: contain;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
