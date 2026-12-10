@@ -305,8 +305,15 @@ async function fetchSettings() {
     const res = await fetch('/api/settings');
     if (!res.ok) return;
     const data = await res.json();
-    state.settings = { ...state.settings, ...data };
-    renderSettingsState();
+    const prev = state.settings;
+    const next = { ...prev, ...data };
+    const meta = {
+      isOpenChanged: prev.isOpen !== next.isOpen,
+      deliveryFeeChanged: Number(prev.deliveryFee) !== Number(next.deliveryFee),
+      transferChanged: prev.transferNumber !== next.transferNumber,
+    };
+    state.settings = next;
+    renderSettingsState(meta);
   } catch {
     // Offline or transient failure
   }
@@ -364,7 +371,7 @@ function pruneExpiredDealsLocally() {
 
 // --- Render Settings / Closed Mode ---
 
-function renderSettingsState() {
+function renderSettingsState(meta = { isOpenChanged: true, deliveryFeeChanged: true, transferChanged: true }) {
   const s = state.settings;
   const support = s.supportNumber || STORE_CONFIG.defaultSupportPhone;
   if (el.utilitySupportLink) {
@@ -389,7 +396,28 @@ function renderSettingsState() {
     el.storefrontMainWrapper.hidden = false;
   }
 
-  if (state.drawerOpen) renderDrawer();
+  if (!state.drawerOpen) return;
+
+  // Never destroy form DOM while user is on Step 2 or Step 3
+  if (state.checkoutStep === 2) {
+    const submitBtn = document.getElementById('submitOrderBtn');
+    if (submitBtn) {
+      submitBtn.disabled = state.isSubmittingOrder || !s.isOpen;
+    }
+    const transferEl = document.getElementById('coTransferNumberValue');
+    if (transferEl && meta.transferChanged) {
+      transferEl.textContent = s.transferNumber || STORE_CONFIG.defaultTransferPhone;
+    }
+    const invoiceWrap = document.getElementById('coInvoiceWrap');
+    if (invoiceWrap && meta.deliveryFeeChanged) {
+      invoiceWrap.innerHTML = renderInvoiceHtml(getCartTotals());
+    }
+    return;
+  }
+
+  if (state.checkoutStep === 1 && (meta.isOpenChanged || meta.deliveryFeeChanged)) {
+    renderDrawer();
+  }
 }
 
 // --- Store View Switching & Categories Grid ---
@@ -1299,7 +1327,7 @@ function renderStep2Checkout() {
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #bbf7d0;margin-bottom:8px;">
           <div>
             <div style="font-size:0.75rem;color:var(--text-muted);">رقم التحويل الموحد</div>
-            <strong class="tabular-nums" style="font-size:1.05rem;">${escapeHtml(transferNumber)}</strong>
+            <strong id="coTransferNumberValue" class="tabular-nums" style="font-size:1.05rem;">${escapeHtml(transferNumber)}</strong>
           </div>
           <button type="button" class="btn btn-outline" id="copyTransferNumBtn" style="min-height:34px;padding:4px 10px;font-size:0.8rem;">نسخ الرقم</button>
         </div>
@@ -1331,7 +1359,7 @@ function renderStep2Checkout() {
         : ''
     }
 
-    ${renderInvoiceHtml(totals)}
+    <div id="coInvoiceWrap">${renderInvoiceHtml(totals)}</div>
   `;
 
   el.drawerFooter.innerHTML = `

@@ -1,10 +1,10 @@
-const CACHE_NAME = 'khalid-market-shell-v8';
+const CACHE_NAME = 'khalid-market-shell-v9';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
-  '/css/styles.css?v=8',
+  '/css/styles.css?v=9',
   '/js/config.js',
-  '/js/storefront.js?v=8',
+  '/js/storefront.js?v=9',
   '/manifest.webmanifest',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
