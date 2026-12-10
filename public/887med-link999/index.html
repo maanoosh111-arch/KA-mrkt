@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ربط واتساب | خالد الصالح - ماركت</title>
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/h74mxqsb/image/upload/v1796819576/Untitled-1-Photoroom_jgh9bx.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div id="pinGateWrap" class="pin-gate-wrap" hidden>
+      <div class="pin-gate-card">
+        <img
+          src="https://res.cloudinary.com/h74mxqsb/image/upload/v1793917546/whatsapp-logo_kv0gdr.png"
+          alt="واتساب"
+          style="width:64px;height:64px;object-fit:contain;margin-inline:auto;margin-bottom:12px;"
+          referrerpolicy="no-referrer"
+        />
+        <h1 id="pinGateTitle" style="margin:0 0 6px;font-size:1.35rem;">لوحة ربط إشعارات واتساب</h1>
+        <p id="pinGateDesc" style="margin:0 0 18px;color:var(--text-muted);font-size:0.9rem;">أدخل رمز الإدارة للمتابعة</p>
+        <form id="pinGateForm">
+          <div class="form-field">
+            <input id="pinInput" type="password" class="form-input tabular-nums" style="text-align:center;font-size:1.15rem;" placeholder="••••••" required />
+          </div>
+          <button id="pinSubmitBtn" type="submit" class="btn btn-primary" style="width:100%;">دخول</button>
+        </form>
+        <div id="pinErrorMsg" style="color:#dc2626;font-size:0.85rem;margin-top:10px;font-weight:700;" hidden></div>
+      </div>
+    </div>
+
+    <div id="relayConsoleShell" class="console-shell" hidden>
+      <header class="console-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img
+            src="https://res.cloudinary.com/h74mxqsb/image/upload/v1793917546/whatsapp-logo_kv0gdr.png"
+            alt=""
+            style="width:36px;height:36px;object-fit:contain;"
+            referrerpolicy="no-referrer"
+          />
+          <div>
+            <strong style="font-size:1.05rem;">مركز إشعارات واتساب — خالد الصالح - ماركت</strong>
+            <div style="margin-top:2px;">
+              <span id="relayHeaderChip" class="status-tag status-disconnected">غير متصل</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <a href="/887chef999" class="btn btn-outline">لوحة الطلبات</a>
+          <a href="/" class="btn btn-outline">عرض المتجر</a>
+          <button id="logoutBtn" type="button" class="btn btn-ghost" style="color:#dc2626;">خروج</button>
+        </div>
+      </header>
+
+      <nav class="console-tabs" role="tablist">
+        <button type="button" class="console-tab-btn active" data-tab="connection">الاتصال ورمز QR</button>
+        <button type="button" class="console-tab-btn" data-tab="queue">طابور الإرسال والسجلات</button>
+        <button type="button" class="console-tab-btn" data-tab="phone">إعدادات الأرقام</button>
+        <button type="button" class="console-tab-btn" data-tab="api">مفتاح Webhook والربط</button>
+      </nav>
+
+      <main id="relayMainContent" class="console-main"></main>
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="/js/med-link.js"></script>
+  </body>
+</html>

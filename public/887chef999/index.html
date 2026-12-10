@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة الإدارة | خالد الصالح - ماركت</title>
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/h74mxqsb/image/upload/v1796819576/Untitled-1-Photoroom_jgh9bx.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <!-- PIN Gate / Setup -->
+    <div id="pinGateWrap" class="pin-gate-wrap" hidden>
+      <div class="pin-gate-card">
+        <img
+          src="https://res.cloudinary.com/h74mxqsb/image/upload/v1796819576/Untitled-1-Photoroom_jgh9bx.png"
+          alt="خالد الصالح - ماركت"
+          style="width:72px;height:72px;object-fit:contain;margin-inline:auto;margin-bottom:12px;"
+          referrerpolicy="no-referrer"
+        />
+        <h1 id="pinGateTitle" style="margin:0 0 6px;font-size:1.35rem;">لوحة إدارة المتجر</h1>
+        <p id="pinGateDesc" style="margin:0 0 18px;color:var(--text-muted);font-size:0.9rem;">أدخل رمز الإدارة للمتابعة</p>
+        <form id="pinGateForm">
+          <div class="form-field">
+            <input
+              id="pinInput"
+              type="password"
+              class="form-input tabular-nums"
+              style="text-align:center;font-size:1.15rem;letter-spacing:0.15em;"
+              placeholder="••••••"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <button id="pinSubmitBtn" type="submit" class="btn btn-primary" style="width:100%;">دخول</button>
+        </form>
+        <div id="pinErrorMsg" style="color:#dc2626;font-size:0.85rem;margin-top:10px;font-weight:700;" hidden></div>
+      </div>
+    </div>
+
+    <!-- Main Admin Console -->
+    <div id="chefConsoleShell" class="console-shell" hidden>
+      <header class="console-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img
+            src="https://res.cloudinary.com/h74mxqsb/image/upload/v1796819576/Untitled-1-Photoroom_jgh9bx.png"
+            alt=""
+            style="width:38px;height:38px;object-fit:contain;"
+            referrerpolicy="no-referrer"
+          />
+          <div>
+            <strong style="font-size:1.05rem;">لوحة إدارة خالد الصالح - ماركت</strong>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:2px;flex-wrap:wrap;">
+              <span id="headerStoreChip" class="status-tag status-finished">المتجر مفتوح</span>
+              <span id="headerWaChip" class="status-tag status-disconnected">واتساب: غير متصل</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button id="soundToggleBtn" type="button" class="btn btn-outline">التنبيه الصوتي: مفعل</button>
+          <a href="/887med-link999" class="btn btn-outline">إعدادات واتساب</a>
+          <a href="/" class="btn btn-outline">عرض المتجر</a>
+          <button id="logoutBtn" type="button" class="btn btn-ghost" style="color:#dc2626;">خروج</button>
+        </div>
+      </header>
+
+      <nav class="console-tabs" role="tablist">
+        <button type="button" class="console-tab-btn active" data-tab="active">الطلبات النشطة</button>
+        <button type="button" class="console-tab-btn" data-tab="archive">الأرشيف</button>
+        <button type="button" class="console-tab-btn" data-tab="analytics">المبيعات والأرباح</button>
+        <button type="button" class="console-tab-btn" data-tab="settings">الإعدادات والجدولة والكتالوج</button>
+        <button type="button" class="console-tab-btn" data-tab="deals">عروض اليوم</button>
+      </nav>
+
+      <main id="chefMainContent" class="console-main"></main>
+    </div>
+
+    <!-- Receipt Inspection Modal -->
+    <div id="receiptModalBackdrop" class="modal-backdrop" aria-hidden="true">
+      <div class="modal-card" style="max-width:540px;" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h3 id="receiptModalTitle" class="modal-title">إيصال التحويل</h3>
+          <button id="receiptModalClose" type="button" class="modal-close-btn">✕</button>
+        </div>
+        <div id="receiptModalBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Rejection Reason Modal -->
+    <div id="rejectModalBackdrop" class="modal-backdrop" aria-hidden="true">
+      <div class="modal-card" style="max-width:440px;" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h3 class="modal-title">رفض الطلب</h3>
+          <button id="rejectModalClose" type="button" class="modal-close-btn">✕</button>
+        </div>
+        <form id="rejectModalForm" class="modal-body">
+          <div class="form-field">
+            <label class="form-label" for="rejectReasonInput">سبب الرفض (يظهر للعميل في طلباتي) *</label>
+            <textarea id="rejectReasonInput" rows="3" class="form-textarea" placeholder="مثال: إيصال التحويل غير واضح أو المنتج غير متوفر" required></textarea>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" id="rejectCancelBtn" class="btn btn-outline">إلغاء</button>
+            <button type="submit" class="btn btn-crimson">تأكيد الرفض</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Thermal 80mm Receipt Area (Print Only) -->
+    <div id="thermalPrintArea" class="thermal-print-area"></div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="/js/chef.js"></script>
+  </body>
+</html>

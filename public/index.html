@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>خالد الصالح - ماركت</title>
+    <meta name="description" content="متجر خالد الصالح الإلكتروني — سوبرماركت متكامل للطلب السريع والتوصيل أو الاستلام من الفرع" />
+    <meta property="og:title" content="خالد الصالح - ماركت" />
+    <meta property="og:description" content="متجر خالد الصالح الإلكتروني — كل احتياجات السوبرماركت في مكان واحد" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="خالد الصالح" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/h74mxqsb/image/upload/v1796819576/Untitled-1-Photoroom_jgh9bx.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/styles.css?v=7" />
+  </head>
+  <body>
+    <!-- Conditional Install Banner (Hidden if installed or dismissed) -->
+    <div id="pwaInstallBanner" class="pwa-install-banner" hidden>
+      <div>
+        <strong>ثبّت تطبيق خالد الصالح - ماركت</strong> للطلب السريع من الشاشة الرئيسية.
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button id="pwaBannerInstallBtn" type="button" class="btn btn-primary" style="min-height:34px;padding:4px 12px;font-size:0.8rem;">تثبيت الآن</button>
+        <button id="pwaBannerDismissBtn" type="button" class="btn btn-ghost" style="min-height:34px;padding:4px 8px;font-size:0.8rem;">لاحقاً</button>
+      </div>
+    </div>
+
+    <!-- Closed Store Banner -->
+    <div id="closedAlertBanner" class="closed-alert-banner" hidden></div>
+
+    <!-- Sticky Header -->
+    <header id="siteHeader" class="site-header">
+      <div class="container header-inner">
+        <button id="brandResetBtn" type="button" class="brand-btn" aria-label="العودة للرئيسية">
+          <img
+            src="https://res.cloudinary.com/h74mxqsb/image/upload/v1796819576/Untitled-1-Photoroom_jgh9bx.png"
+            alt="شعار خالد الصالح - ماركت"
+            class="brand-logo"
+            referrerpolicy="no-referrer"
+          />
+          <span class="brand-name">خالد الصالح - ماركت</span>
+        </button>
+
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            id="searchInput"
+            type="search"
+            class="search-input"
+            placeholder="ابحث عن منتج، خضار، ألبان، مخبوزات..."
+            aria-label="ابحث في المنتجات"
+          />
+          <button id="searchClearBtn" type="button" class="search-clear-btn" aria-label="مسح البحث" hidden>✕</button>
+        </div>
+
+        <div class="header-actions">
+          <button id="headerInstallBtn" type="button" class="btn btn-outline" hidden>تثبيت</button>
+          <button id="myOrdersBtn" type="button" class="btn btn-outline">طلباتي</button>
+          <button id="cartOpenBtn" type="button" class="btn cart-trigger-btn">
+            <span>السلة</span>
+            <span id="cartCountBadge" class="cart-badge-count tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Store Closed Card (Visible only when store is closed) -->
+    <section id="storeClosedSection" class="container" hidden>
+      <div class="store-closed-card">
+        <h2 style="margin:0 0 8px;font-size:1.5rem;color:#991b1b;">المتجر مغلق حالياً</h2>
+        <p id="closedCustomerNote" style="margin:0;color:var(--text-secondary);">نستقبل طلباتكم خلال ساعات العمل الرسمية.</p>
+        <div class="closed-hours-grid">
+          <div class="closed-hour-box">
+            <div style="font-size:0.8rem;color:var(--text-muted);">موعد الفتح</div>
+            <div id="closedOpenTime" class="tabular-nums" style="font-size:1.15rem;font-weight:800;">09:00</div>
+          </div>
+          <div class="closed-hour-box">
+            <div style="font-size:0.8rem;color:var(--text-muted);">موعد الإغلاق</div>
+            <div id="closedCloseTime" class="tabular-nums" style="font-size:1.15rem;font-weight:800;">23:59</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button id="closedTrackOrdersBtn" type="button" class="btn btn-outline">متابعة طلباتي السابقة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Storefront Content -->
+    <div id="storefrontMainWrapper">
+      <!-- Hero Banner -->
+      <section id="heroSection" class="hero-section">
+        <div class="container hero-inner">
+          <h1 class="hero-title">سوبرماركت خالد الصالح</h1>
+          <p class="hero-subtitle">كل احتياجك في مكان واحد — طازج يومياً وبأفضل الأسعار</p>
+          <button type="button" id="heroShopNowBtn" class="btn btn-crimson hero-cta">تسوق الآن</button>
+        </div>
+      </section>
+
+      <!-- Sticky Top Refresh Bar -->
+      <nav id="categoryNavBar" class="category-nav-bar" aria-label="تحديث المنتجات">
+        <div class="container category-nav-inner">
+          <button id="refreshCatalogBtn" type="button" class="btn btn-outline sync-refresh-btn" title="تحديث المنتجات" aria-label="تحديث المنتجات">
+            <svg id="refreshCatalogIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <main class="container main-content">
+        <!-- Shop By Category Cards -->
+        <section id="categoryVisualSection" class="category-cards-section" hidden>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">تسوق حسب الأقسام</h2>
+              <p class="section-subtitle">اختر قسماً لعرض منتجاته والبدء في التسوق</p>
+            </div>
+          </div>
+          <div id="categoryVisualGrid" class="category-cards-grid"></div>
+        </section>
+
+        <!-- Trust Strip -->
+        <div id="trustStrip" class="trust-strip">
+          <div class="trust-item">
+            <svg class="trust-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+            <span>توصيل فائق السرعة</span>
+          </div>
+          <div class="trust-item">
+            <svg class="trust-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <span>جودة طازجة مضمونة</span>
+          </div>
+          <div class="trust-item">
+            <svg class="trust-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M16 8l-8 8"></path><circle cx="9" cy="9" r="1"></circle><circle cx="15" cy="15" r="1"></circle></svg>
+            <span>عروض وتوفير يومي</span>
+          </div>
+          <div class="trust-item">
+            <svg class="trust-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+            <span>دفع إلكتروني وكاش</span>
+          </div>
+        </div>
+
+        <!-- Featured Daily Deals Carousel (Hidden when zero active deals) -->
+        <section id="dealsSection" class="deals-section" hidden>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">عروض اليوم الحصرية</h2>
+              <p class="section-subtitle">عروض لفترة محدودة — اطلب العرض مباشرة</p>
+            </div>
+          </div>
+          <div id="dealsCarouselShell" class="deals-carousel-shell">
+            <div id="dealsTrack" class="deals-track"></div>
+            <button id="dealsPrevBtn" type="button" class="carousel-arrow prev" aria-label="العرض السابق" hidden>‹</button>
+            <button id="dealsNextBtn" type="button" class="carousel-arrow next" aria-label="العرض التالي" hidden>›</button>
+            <div id="dealsDots" class="carousel-dots" hidden></div>
+          </div>
+        </section>
+
+        <!-- Category / Search Products View (Shown only after clicking a category or searching) -->
+        <section id="storeCatalog" hidden>
+          <div class="section-header catalog-view-header">
+            <div class="catalog-heading-group">
+              <button id="backToCategoriesBtn" type="button" class="btn btn-outline back-to-cats-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+                <span>العودة للأقسام</span>
+              </button>
+              <div>
+                <h2 id="catalogHeading" class="section-title">المنتجات</h2>
+                <p id="catalogCountText" class="section-subtitle tabular-nums">جارٍ تحميل المنتجات...</p>
+              </div>
+            </div>
+          </div>
+          <div id="productsGrid" class="products-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Storefront Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+              <img
+                src="https://res.cloudinary.com/h74mxqsb/image/upload/v1796819576/Untitled-1-Photoroom_jgh9bx.png"
+                alt="شعار خالد الصالح"
+                style="width:44px;height:44px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;"
+                referrerpolicy="no-referrer"
+              />
+              <strong style="font-size:1.15rem;">خالد الصالح - ماركت</strong>
+            </div>
+            <p style="margin:0;color:rgba(255,255,255,0.85);font-size:0.9rem;">
+              خالد الصالح - ماركت — جودة طازجة ومضمونة وتوصيل فائق السرعة في كل وقت.
+            </p>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 10px;font-size:1rem;">التوصيل ووسائل الدفع</h3>
+            <p id="footerDeliveryTag" style="margin:0 0 10px;font-size:0.88rem;color:rgba(255,255,255,0.88);" class="tabular-nums">
+              رسوم التوصيل: 20 ج.م | الاستلام من الفرع: مجاناً
+            </p>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#ffffff;padding:8px 10px;border-radius:10px;width:fit-content;">
+              <img src="https://res.cloudinary.com/h74mxqsb/image/upload/v1793911571/Instapay_jnzamu.png" alt="InstaPay" class="payment-logo-img" referrerpolicy="no-referrer" />
+              <img src="https://res.cloudinary.com/h74mxqsb/image/upload/v1793911571/Vodafone-Cash_xuedki.png" alt="Vodafone Cash" class="payment-logo-img" referrerpolicy="no-referrer" />
+              <img src="https://res.cloudinary.com/h74mxqsb/image/upload/v1793911571/Orange-Cash_fn9kac.png" alt="Orange Cash" class="payment-logo-img" referrerpolicy="no-referrer" />
+              <img src="https://res.cloudinary.com/h74mxqsb/image/upload/v1793911571/Etisalat-Cash_vjact8.png" alt="Etisalat Cash" class="payment-logo-img" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <div class="footer-support-card">
+            <h3 style="margin:0 0 8px;font-size:1rem;">خدمة العملاء والشكاوى</h3>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+              <span id="footerSupportPhone" class="tabular-nums" style="font-size:1.1rem;font-weight:800;">0123456789</span>
+              <button id="footerCopySupportBtn" type="button" class="btn btn-outline" style="min-height:34px;padding:4px 10px;font-size:0.8rem;">نسخ الرقم</button>
+            </div>
+            <a id="footerWhatsAppLink" href="https://wa.me/20123456789" target="_blank" rel="noopener noreferrer" class="btn" style="background:#25D366;color:#ffffff;width:100%;">
+              <img src="https://res.cloudinary.com/h74mxqsb/image/upload/v1793917546/whatsapp-logo_kv0gdr.png" alt="واتساب" class="wa-icon-sm" referrerpolicy="no-referrer" />
+              <span>تواصل عبر واتساب</span>
+            </a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 خالد الصالح - ماركت. جميع الحقوق محفوظة.</span>
+          <span>طازج يومياً · توصيل سريع · استلام مجاني</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div id="productModalBackdrop" class="modal-backdrop" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pdpModalTitle">
+        <div class="modal-header">
+          <h3 id="pdpModalTitle" class="modal-title">تفاصيل المنتج</h3>
+          <button id="pdpCloseBtn" type="button" class="modal-close-btn" aria-label="إغلاق">✕</button>
+        </div>
+        <div id="pdpModalBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- My Orders Modal -->
+    <div id="myOrdersBackdrop" class="modal-backdrop" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="myOrdersTitle">
+        <div class="modal-header">
+          <h3 id="myOrdersTitle" class="modal-title">متابعة طلباتي</h3>
+          <button id="myOrdersCloseBtn" type="button" class="modal-close-btn" aria-label="إغلاق">✕</button>
+        </div>
+        <div class="modal-body">
+          <form id="myOrdersLookupForm" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+            <input
+              id="myOrdersPhoneInput"
+              type="tel"
+              class="form-input"
+              style="flex:1;min-width:200px;"
+              placeholder="ابحث برقم الهاتف لاسترجاع طلباتك..."
+            />
+            <button type="submit" class="btn btn-primary">بحث برقم الهاتف</button>
+          </form>
+          <div id="myOrdersList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- iOS Safari Install Guide Modal -->
+    <div id="iosInstallBackdrop" class="modal-backdrop" aria-hidden="true">
+      <div class="modal-card" style="max-width:420px;" role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle">
+        <div class="modal-header">
+          <h3 id="iosInstallTitle" class="modal-title">تثبيت التطبيق على iPhone / iPad</h3>
+          <button id="iosInstallCloseBtn" type="button" class="modal-close-btn" aria-label="إغلاق">✕</button>
+        </div>
+        <div class="modal-body">
+          <p style="margin-top:0;">لتثبيت متجر <strong>خالد الصالح - ماركت</strong> على الشاشة الرئيسية:</p>
+          <ol style="padding-inline-start:20px;line-height:1.9;">
+            <li>اضغط على زر <strong>المشاركة (Share)</strong> في شريط Safari بالأسفل.</li>
+            <li>مرر للأسفل واختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong> ثم اضغط إضافة.</li>
+          </ol>
+          <button id="iosInstallDoneBtn" type="button" class="btn btn-primary" style="width:100%;">فهمت</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide-Over Cart & 3-Step Checkout Drawer -->
+    <div id="cartDrawerBackdrop" class="drawer-backdrop" aria-hidden="true">
+      <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+        <div class="drawer-header">
+          <h3 id="drawerTitle" class="modal-title">سلة المشتريات</h3>
+          <button id="cartCloseBtn" type="button" class="modal-close-btn" aria-label="إغلاق">✕</button>
+        </div>
+
+        <div class="drawer-steps">
+          <div id="stepPill1" class="drawer-step-pill active">1. مراجعة السلة</div>
+          <div id="stepPill2" class="drawer-step-pill">2. البيانات والدفع</div>
+          <div id="stepPill3" class="drawer-step-pill">3. تأكيد الطلب</div>
+        </div>
+
+        <div id="drawerBody" class="drawer-body"></div>
+        <div id="drawerFooter" class="drawer-footer"></div>
+      </div>
+    </div>
+
+    <!-- Offline Status Banner & Toast Container -->
+    <div id="offlineBanner" class="offline-banner" hidden>وضع عدم الاتصال — يتم عرض البيانات المحفوظة</div>
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="/js/storefront.js?v=7"></script>
+  </body>
+</html>
