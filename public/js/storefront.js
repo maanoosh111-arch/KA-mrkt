@@ -4,6 +4,7 @@ import {
   createSyncChannel,
   escapeHtml,
   formatMoney,
+  formatMoneyHtml,
   formatWhatsAppLink,
   normalizeDigits,
 } from './config.js';
@@ -380,7 +381,7 @@ function renderSettingsState(meta = { isOpenChanged: true, deliveryFeeChanged: t
   }
   el.footerSupportPhone.textContent = support;
   el.footerWhatsAppLink.href = formatWhatsAppLink(support, 'مرحباً، أحتاج مساعدة بخصوص طلب من متجر خالد الصالح');
-  el.footerDeliveryTag.textContent = `رسوم التوصيل: ${formatMoney(s.deliveryFee)} | الاستلام من الفرع: مجاناً`;
+  el.footerDeliveryTag.innerHTML = `رسوم التوصيل: ${formatMoneyHtml(s.deliveryFee)} | الاستلام من الفرع: مجاناً`;
 
   if (!s.isOpen) {
     el.closedAlertBanner.hidden = false;
@@ -547,8 +548,8 @@ function renderDeals() {
           <p class="deal-desc">${escapeHtml(deal.description)}</p>
           <div class="deal-footer-row">
             <div class="deal-price-group tabular-nums">
-              <span class="deal-price-now">${formatMoney(deal.price)}</span>
-              <span class="deal-price-old">بدلاً من ${formatMoney(deal.originalPrice)}</span>
+              <span class="deal-price-now">${formatMoneyHtml(deal.price)}</span>
+              <span class="deal-price-old">بدلاً من ${formatMoneyHtml(deal.originalPrice)}</span>
             </div>
             <button
               type="button"
@@ -799,7 +800,7 @@ function renderProducts(animateSection = false) {
             <h3 class="card-title" data-open-pdp="${escapeHtml(p.id)}">${escapeHtml(p.name)}</h3>
             <p class="card-desc">${escapeHtml(p.description || 'منتج طازج عالي الجودة متوفر للطلب الفوري')}</p>
             <div class="card-footer">
-              <span class="card-price tabular-nums">${formatMoney(p.price)}</span>
+              <span class="card-price tabular-nums">${formatMoneyHtml(p.price)}</span>
               <div class="card-actions">
                 <button type="button" class="btn btn-amber card-add-btn" data-add-cart="${escapeHtml(p.id)}">+ أضف</button>
                 <button type="button" class="btn btn-primary card-buy-btn" data-buy-now="${escapeHtml(p.id)}">اطلب الآن</button>
@@ -986,7 +987,7 @@ function renderProductModal() {
         <div style="font-size:0.85rem;font-weight:700;color:var(--brand-forest);">${escapeHtml(p.category)}</div>
         <h4 style="margin:0;font-size:1.3rem;font-weight:800;">${escapeHtml(p.name)}</h4>
         <div class="tabular-nums" style="font-size:1.45rem;font-weight:800;color:var(--brand-forest);">
-          ${formatMoney(p.price)}
+          ${formatMoneyHtml(p.price)}
         </div>
         <p style="margin:0;color:var(--text-secondary);font-size:0.93rem;">
           ${escapeHtml(p.description || 'منتج طازج عالي الجودة من خالد الصالح - ماركت.')}
@@ -999,7 +1000,7 @@ function renderProductModal() {
             <button type="button" class="qty-btn" id="pdpQtyPlus">+</button>
           </div>
           <div class="tabular-nums" style="font-weight:800;color:var(--text-secondary);">
-            الإجمالي: <span style="color:var(--brand-forest);">${formatMoney(p.price * state.pdpQty)}</span>
+            الإجمالي: <span style="color:var(--brand-forest);">${formatMoneyHtml(p.price * state.pdpQty)}</span>
           </div>
         </div>
 
@@ -1106,7 +1107,7 @@ function renderDrawer() {
 }
 
 function renderFulfillmentToggleHtml() {
-  const feeText = formatMoney(state.settings.deliveryFee);
+  const feeText = formatMoneyHtml(state.settings.deliveryFee);
   return `
     <div class="segmented-toggle" role="group" aria-label="طريقة الاستلام">
       <button type="button" class="segmented-btn ${state.fulfillmentType === 'delivery' ? 'active' : ''}" data-fulfillment="delivery">
@@ -1133,15 +1134,15 @@ function renderInvoiceHtml(totals) {
     <div class="invoice-box tabular-nums">
       <div class="invoice-row">
         <span>المجموع الفرعي</span>
-        <strong>${formatMoney(totals.subtotal)}</strong>
+        <strong>${formatMoneyHtml(totals.subtotal)}</strong>
       </div>
       <div class="invoice-row">
         <span>رسوم التوصيل (${state.fulfillmentType === 'pickup' ? 'استلام من الفرع' : 'توصيل'})</span>
-        <strong>${totals.deliveryFee === 0 ? 'مجاناً (0 ج.م)' : formatMoney(totals.deliveryFee)}</strong>
+        <strong>${totals.deliveryFee === 0 ? `مجاناً (0 <span class="currency-unit">${escapeHtml(STORE_CONFIG.currency)}</span>)` : formatMoneyHtml(totals.deliveryFee)}</strong>
       </div>
       <div class="invoice-row grand">
         <span>الإجمالي المطلوب</span>
-        <span>${formatMoney(totals.grandTotal)}</span>
+        <span>${formatMoneyHtml(totals.grandTotal)}</span>
       </div>
     </div>
   `;
@@ -1174,7 +1175,7 @@ function renderStep1Cart() {
           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="cart-item-thumb" referrerpolicy="no-referrer" onerror="this.src='${STORE_CONFIG.logoUrl}'" />
           <div style="flex:1;min-width:0;">
             <div style="font-weight:700;font-size:0.92rem;">${escapeHtml(item.name)}</div>
-            <div class="tabular-nums" style="color:var(--brand-forest);font-weight:800;font-size:0.88rem;">${formatMoney(item.price * item.quantity)}</div>
+            <div class="tabular-nums" style="color:var(--brand-forest);font-weight:800;font-size:0.88rem;">${formatMoneyHtml(item.price * item.quantity)}</div>
             <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
               <div class="qty-stepper" style="transform:scale(0.9);transform-origin:right;">
                 <button type="button" class="qty-btn" data-cart-minus="${escapeHtml(item.id)}">−</button>
@@ -1332,7 +1333,7 @@ function renderStep2Checkout() {
           <button type="button" class="btn btn-outline" id="copyTransferNumBtn" style="min-height:34px;padding:4px 10px;font-size:0.8rem;">نسخ الرقم</button>
         </div>
         <div class="tabular-nums" style="font-size:0.88rem;font-weight:700;margin-bottom:10px;">
-          المبلغ المطلوب تحويله: <strong style="color:var(--brand-forest);">${formatMoney(totals.grandTotal)}</strong>
+          المبلغ المطلوب تحويله: <strong style="color:var(--brand-forest);">${formatMoneyHtml(totals.grandTotal)}</strong>
         </div>
 
         <div class="form-field">
@@ -1541,7 +1542,7 @@ function renderStep3Confirm() {
       <div class="invoice-box" style="text-align:start;margin-bottom:16px;">
         <div class="invoice-row"><span>الاستلام:</span><strong>${escapeHtml(ord.deliveryAddress)}</strong></div>
         <div class="invoice-row"><span>طريقة الدفع:</span><strong>${escapeHtml(STORE_CONFIG.paymentAssets[ord.paymentMethod]?.label || ord.paymentMethod)}</strong></div>
-        <div class="invoice-row grand"><span>الإجمالي:</span><span>${formatMoney(ord.grandTotal)}</span></div>
+        <div class="invoice-row grand"><span>الإجمالي:</span><span>${formatMoneyHtml(ord.grandTotal)}</span></div>
       </div>
 
       <div style="background:var(--bg-subtle);border-radius:10px;padding:12px;font-size:0.86rem;">
@@ -1645,14 +1646,14 @@ function renderMyOrdersList() {
               (it) => `
             <div style="display:flex;justify-content:space-between;gap:8px;padding-block:2px;">
               <span>${it.quantity} × ${escapeHtml(it.name)}</span>
-              <span class="tabular-nums">${formatMoney(it.lineTotal)}</span>
+              <span class="tabular-nums">${formatMoneyHtml(it.lineTotal)}</span>
             </div>
           `,
             )
             .join('')}
           <div style="display:flex;justify-content:space-between;padding-top:6px;margin-top:4px;border-top:1px dashed var(--border-strong);font-weight:800;color:var(--brand-forest);">
             <span>الإجمالي</span>
-            <span class="tabular-nums">${formatMoney(o.grandTotal)}</span>
+            <span class="tabular-nums">${formatMoneyHtml(o.grandTotal)}</span>
           </div>
         </div>
       </div>

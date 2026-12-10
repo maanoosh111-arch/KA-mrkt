@@ -67,6 +67,13 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
+.currency-unit {
+  font-size: 0.68em;
+  font-weight: 700;
+  opacity: 0.88;
+  margin-inline-start: 2px;
+}
+
 [hidden] {
   display: none !important;
 }

@@ -60,6 +60,12 @@ export function formatMoney(amount, currency = STORE_CONFIG.currency) {
   return `${val} ${currency}`;
 }
 
+export function formatMoneyHtml(amount, currency = STORE_CONFIG.currency) {
+  const num = Number(amount || 0);
+  const val = Number.isInteger(num) ? String(num) : num.toFixed(2);
+  return `${escapeHtml(val)} <span class="currency-unit">${escapeHtml(currency)}</span>`;
+}
+
 export function formatWhatsAppLink(phone, text = '') {
   const digits = normalizeDigits(phone).replace(/\D/g, '');
   let intl = digits;

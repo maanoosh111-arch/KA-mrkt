@@ -1,14 +1,14 @@
-const CACHE_NAME = 'khalid-market-shell-v9';
+const CACHE_NAME = 'khalid-market-shell-v10';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
-  '/css/styles.css?v=9',
+  '/css/styles.css?v=10',
   '/js/config.js',
-  '/js/storefront.js?v=9',
-  '/manifest.webmanifest',
-  '/pwa-192x192.png',
-  '/pwa-512x512.png',
-  '/apple-touch-icon.png',
+  '/js/storefront.js?v=10',
+  '/manifest.webmanifest?v=2',
+  '/pwa-192x192.png?v=2',
+  '/pwa-512x512.png?v=2',
+  '/apple-touch-icon.png?v=2',
 ];
 
 self.addEventListener('install', (event) => {
